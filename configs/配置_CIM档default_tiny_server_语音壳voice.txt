@@ -1,0 +1,17 @@
+模块：配置（全部超参集中于此，YAML 覆盖 dataclass 默认值）
+- default.yaml  CIM 默认档（8GB 本地）
+- tiny.yaml     CIM 冒烟 / 单测档
+- server.yaml   CIM 服务器大档（预留）
+- voice.yaml    语音壳档（llm / voice / rvc / asr / ears / camera / cim）
+                cim.embed: bge（本地语义向量，缓存 .cache/hf）| hash（无语义兜底）
+                cim.online_scope: lang,world,self[,vision,audio,proprio,salience]（在线更新范围）
+                cim.online_guard / online_guard_tol：更新后损失变差则回滚
+                cim.policy: interface_only | es | mcts（内在奖励 -pred_err）
+                cim.pred_err_gain: α（>0 开启 L4->L3 意外敏感）；cim.salience: 可选 learned
+                cim.gate_lr: 因果分离门步长；cim.self_report(_always): 自我指涉问答注入快照
+                cim.learn_on_turn / learn_min_pred_err: 对话驱动学习（每轮都学 / 仅惊喜轮学）
+                cim.output_mode: qwen_chat（Qwen 直接答）| qwen_render（CIM 定内容，Qwen 只渲染）
+- voice.yaml 的 memory / render 段：记忆库（enable/path/top_k/write）与渲染（strict/use_commonsense/grammar）
+                camera.enable / ears.emit_audio：真实感官 -> CIM 的 vision / audio 模态
+- voice.yaml 的 tools 段：enable/dry_run/approval/max_steps/rate_limit/c_drive_exceptions
+                web(allow_domains/max_kb/search_backend) / bilibili / obsidian / doubao

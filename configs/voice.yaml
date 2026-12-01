@@ -1,0 +1,118 @@
+# CIM 语音壳配置（麦克风 -> ASR -> LLM -> TTS -> RVC）
+# 未列出的项用 voice/config.py 的 dataclass 默认值。
+
+llm:
+  enable: true
+  base_url: "http://127.0.0.1:8000/v1"   # 本地 Qwen 服务（python voice/llm_server.py）
+  api_key: "dummy"                        # 本地服务不校验 Key，填 dummy 即可
+  model: "qwen2.5-3b-instruct"
+  temperature: 0.8
+  max_tokens: 256
+  timeout: 120.0
+  fallback_reply: "（本地模型没连上，先运行 python voice/llm_server.py）"
+  server_model: ""                      # 空 -> models/qwen2.5-3b-instruct-q4_k_m.gguf
+  n_ctx: 2048
+  n_gpu_layers: 0                       # 0=纯 CPU；-1=全部放 GPU
+
+voice:
+  enable: true
+  voice: "zh-CN-XiaoxiaoNeural"
+  rate: "+0%"
+  volume: "+0%"
+  pitch: "+0Hz"
+  cache_dir: ""          # 空 -> .cache/voice
+
+rvc:
+  enable: false
+  root: ""                 # 空 -> 读环境变量 RVC_ROOT（RVC 安装目录是外部依赖）
+  model: "deng.pth"
+  f0_up: 0
+  f0_method: "rmvpe"
+  index_rate: 0.75
+  index: ""
+
+asr:
+  enable: true
+  backend: "faster_whisper"
+  model: "small"
+  device: "auto"
+  compute_type: "auto"
+  language: "zh"
+  download_root: ""      # 空 -> .cache/hf
+  beam_size: 5
+
+ears:
+  enable: false          # 打开后启动麦克风监听
+  device: ""
+  sample_rate: 16000
+  vad: "energy"
+  threshold: 0.01
+  silence_ms: 700
+  max_utterance_s: 15.0
+  min_speech_ms: 250
+  emit_audio: true       # 语音片段 -> mel -> CIM 的 audio 模态
+
+camera:
+  enable: false          # 打开后启动摄像头 -> CIM 的 vision 模态（需 opencv-python）
+  device: 0
+  fps: 5.0
+  size: 64
+
+tools:
+  enable: false          # 工具总开关（默认关；先 dry_run 跑通再放开）
+  dry_run: true          # 干跑：只记录不真正执行
+  approval: "write,interact"   # 需要人工确认的档位
+  max_steps: 4           # 一轮对话内最多工具调用步数
+  rate_limit_per_min: 30
+  c_drive_exceptions: []   # 工作区之外额外放行的目录（显式白名单，默认空）
+  web:
+    allow_domains: [bilibili.com, baidu.com, bing.com, duckduckgo.com, sogou.com, so.com, wikipedia.org, github.com, zhihu.com, doubao.com]
+    max_kb: 512
+    search_backend: "sogou"        # sogou | 360 | bing | baidu | duckduckgo（失败自动回退）
+    timeout: 20.0
+  bilibili:
+    enable: true
+    cookie: ""
+  obsidian:
+    enable: false
+    vault: ""               # 填你自己的 Obsidian 库路径
+    write_dir: "BINK"
+  doubao:
+    enable: false
+    profile_dir: ""
+
+cim:
+  enable: true
+  config: "configs/default.yaml"
+  checkpoint: ""
+  tick_hz: 10.0
+  device: "cpu"
+  embed: "bge"                     # hash（零依赖，离线）| bge（本地 bge-small-zh，已缓存 .cache/hf）
+  embed_model: "BAAI/bge-small-zh-v1.5"
+  online_lr: 0.0001                # 在线迭代学习步长（不训练）
+  gate_lr: 0.003                   # 因果分离门步长
+  update_every: 8                  # 每 N 步在线更新一次（learn_on_turn=false 时用）
+  learn_on_turn: true              # 对话驱动：每轮对话都学一步
+  learn_min_pred_err: 0.0          # 仅当 pred_err 超过该值才学（0=每轮都学）
+  save_every: 200                  # 每 N 步落盘一次
+  online_scope: "lang,world,self"  # 在线更新范围：lang / world / self / vision / audio / proprio
+  online_guard: true               # 更新后损失变差则回滚
+  online_guard_tol: 0.05           # 允许的相对恶化容忍
+  policy: "mcts"                   # 行为策略：interface_only | es | mcts（内在奖励 -pred_err）
+  pred_err_gain: 0.1               # α：L4 预测误差反向调制 L3 显著性（>0 开启意外敏感）
+  salience: ""                     # 显著性档覆盖："" 用配置默认；learned 时吃 intent（需 scope 含 salience）
+  self_report: true                # 问「你刚才在想什么」时注入内部状态快照（强约束转述）
+  self_report_always: false        # 调试：每轮都注入快照
+  output_mode: "qwen_chat"         # qwen_chat（Qwen 直接答）| qwen_render（CIM 定内容，Qwen 只渲染）
+
+memory:
+  enable: true                     # 对话记忆库（检索式口 + 常识底料）
+  path: ""                         # 空 -> .cache/voice/memory.jsonl
+  top_k: 3
+  write: true
+  max_records: 2000
+
+render:
+  strict: true                     # 只转述脚手架、禁止新增
+  use_commonsense: true            # 检索为空时向常识库(Qwen)取一句事实
+  grammar: ""                      # 可选 GBNF（留空不用）

@@ -1,0 +1,19 @@
+# 可选：语音壳（voice/）与可视化总控
+#
+#   pip install -r requirements.txt
+#   pip install -r requirements-voice.txt
+#
+# 说明：
+# - PyQt5 / pyaudio 在部分平台需要系统级依赖（Linux: python3-pyqt5, portaudio19-dev）。
+# - edge-tts 需要联网（它调用微软的在线 TTS）。
+# - faster-whisper 首次运行会下载模型权重。
+# - RVC 变声是外部工具，不在本依赖内，用环境变量 RVC_ROOT 指向你自己的安装目录。
+
+PyQt5>=5.15
+edge-tts>=6.1
+soundfile>=0.12
+pygame>=2.5
+pyaudio>=0.2.13
+faster-whisper>=1.0
+requests>=2.31
+opencv-python>=4.8

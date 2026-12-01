@@ -1,0 +1,7 @@
+子模块：LLM 客户端 + 本地服务进程管理（语言问答）
+- llm.py  LLMClient：OpenAI 兼容 /chat/completions，只依赖 requests。
+          默认指向**本地 Qwen 服务**（base_url=127.0.0.1:8000/v1）。
+          configured/available（已配置）、ping/connected/status_text（真实连通性）。
+          **不带任何人设 system 提示词**，只做朴素问答；服务没起时返回 fallback_reply。
+- llm.py  LocalQwenServer：用 subprocess 起/停 llama.cpp OpenAI 服务（供总控 GUI 一键启停）；
+          start(wait)/stop/status_text/running；只终止“本对象启动的”进程，外部已起的不动。

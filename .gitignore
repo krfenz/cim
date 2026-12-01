@@ -1,0 +1,33 @@
+# ---- 运行时产物 / 本地缓存（不入库）----
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 模型权重（体积大，按 models/README.md 自行下载）
+models/*.gguf
+models/*.bin
+models/*.pt
+models/*.pth
+
+# 运行时落盘
+runs/*.jsonl
+runs/_greet_probe.py
+*.log
+
+# 环境与编辑器
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 例外：这些实验证据是要入库的
+!runs/probe.json
+!runs/probe_mind.json
+!runs/mind_learn.json
+!docs/assets/*.jsonl

@@ -1,0 +1,8 @@
+子模块：可插拔学习机制（“怎么学”与“学什么”分离）
+- projection.py  投影层：grad（可训）/ cca（ZCA 白化，无梯度）
+- cca.py         CCA / ZCA 白化投影
+- align.py       对齐损失：contrastive / cca
+- salience.py    显著性：manual（‖e‖）/ es / learned
+- es.py          进化策略（镜像采样，无梯度）
+- policy.py      行为策略：interface_only / es / mcts / grad_ac
+通过 config.learning.<layer>.mode 切换。

@@ -1,0 +1,12 @@
+模块：CIM 心智核心（CIM 的“大脑”，L1–L4）
+组成与功能：
+- cim.py         顶层串联 L1–L4：step / rollout / compute_losses / fit_nograd
+- config.py      全部超参 dataclass（configs/*.yaml 覆盖，不散落魔法数）
+- losses.py      各损失项（wm / align / sparse / self / meta / total）
+- world_model/   L1 世界模型（轻量 RSSM）
+- encoders/      L2 多感官编码器（vision / audio / proprio / lang）
+- workspace/     L3 全局工作空间
+- self_model/    L4 自模型 + 因果分离门（CausalGate）
+- learning/      可插拔学习机制（“怎么学”）
+- data/          玩具世界（合成观测）
+说明：**不训练**——学习只发生在 voice/mind 的在线迭代更新里（见 voice/mind/mind.py）。

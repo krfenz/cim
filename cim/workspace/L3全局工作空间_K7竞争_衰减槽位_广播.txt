@@ -1,0 +1,5 @@
+子模块：L3 全局工作空间（意识流）
+- gws.py  GlobalWorkspace：
+    容量 K=7 的 top-k 显著性竞争 + 衰减槽位 γ=0.9 + 恒等注意力广播。
+    learnable_attn=False 时零可训参数（M1 规则写死）。
+输入 tokens + slots + salience -> 输出 broadcast / slots_out / attn。

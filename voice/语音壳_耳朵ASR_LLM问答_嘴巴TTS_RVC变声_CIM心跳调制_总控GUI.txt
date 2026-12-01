@@ -1,0 +1,10 @@
+模块：语音壳（CIM 的“耳朵 + 嘴巴”，非直播非游戏）
+组成与功能：
+- control.py      总控入口（python voice/control.py；自动切 venv python）
+- voice_test.py   语音问答入口（python voice/voice_test.py；麦克风->ASR->LLM->TTS->RVC）
+- llm_server.py   本地 Qwen 服务入口（python voice/llm_server.py；llama.cpp OpenAI 兼容，离线）
+- io/             设备 IO：耳朵(麦克风+VAD+ASR) / 嘴巴(edge-tts) / RVC 变声
+- core/           LLM 客户端（OpenAI 兼容 DeepSeek，无人设）
+- mind/           CIM 桥：idle tick 自我运行 + 语音调制
+- app/            编排：loop 语音问答循环 / gui 极简总控
+配置：configs/voice.yaml（ShellConfig）

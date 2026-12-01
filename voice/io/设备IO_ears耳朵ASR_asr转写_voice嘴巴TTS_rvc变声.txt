@@ -1,0 +1,8 @@
+子模块：设备 IO（耳朵 / 眼睛 / 嘴巴 / RVC）
+- ears.py        耳朵：PyAudio 采集 + VAD(energy/webrtc) 切句 + 转写回调；emit_audio 时把语音片段喂 CIM
+- asr.py         ASR：本地 faster-whisper（离线，模型落 .cache/hf）
+- camera.py      眼睛：摄像头抓帧（需 opencv-python）-> CIM vision 模态
+- voice.py       嘴巴：edge-tts 合成 mp3 + pygame 播放（缓存落 .cache/voice）
+- rvc.py         RVC 变声：外部 runtime 常驻子进程（只读调用）
+- rvc_server.py  RVC 子进程服务端（在 RVC runtime 里跑）
+- rvc_convert.py RVC 单次转换脚本

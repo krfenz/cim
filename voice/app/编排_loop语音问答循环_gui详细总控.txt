@@ -1,0 +1,8 @@
+子模块：编排（语音壳主循环 + 界面）
+- loop.py   VoiceEngine：耳朵(麦克风+ASR) -> LLM(无人设) -> TTS -> RVC -> 播放。
+            start/stop/respond/respond_async/snapshot；组件支持**运行时启停**：
+            start_ears/stop_ears、start_camera/stop_camera、start_server/stop_server、
+            reload_mind/save_mind；回复语音按 CIM 状态调制。
+- gui.py    ControlCenter：PyQt5 详细总控（深色主题 / 彩色状态灯 / 左右分栏 /
+            CIM 指标表 + 自绘趋势图 / 聊天分色 / 组件开关 / 启停 Qwen 服务 / 保存·重载 CIM / 日志）。
+            注意：gui.py 里 import torch 必须早于 PyQt5（否则 c10.dll 初始化失败）。

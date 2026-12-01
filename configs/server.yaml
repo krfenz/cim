@@ -1,0 +1,18 @@
+# 服务器大档（预留，不默认启用；对齐 思路.md 的 24G 估算）
+
+encoder:
+  token_dim: 1024
+  vision: {img_size: 64, patch: 8, depth: 6, heads: 8}
+  proprio: {dim: 6}
+
+world_model: {h_dim: 256, z_cat: 32, z_dim: 32, hidden: 512}
+
+self_model: {h_dim: 256, intent_dim: 64}
+
+workspace:
+  capacity: 7
+  decay: 0.9
+  learnable_attn: false
+  pred_err_gain: 0.0
+
+train: {batch: 32, seq_len: 50, lr: 0.0003, amp: true, device: cuda, seed: 0}

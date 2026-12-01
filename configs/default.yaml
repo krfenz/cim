@@ -1,0 +1,39 @@
+# CIM 默认档：8GB 本地档（RTX 4070 Laptop）
+# 未列出的项用 cim/config.py 的 dataclass 默认值。
+
+encoder:
+  token_dim: 256
+  vision: {img_size: 64, patch: 8, depth: 4, heads: 4, mlp_ratio: 4}
+  audio: {mel_bins: 64, frames: 16, channels: 32}
+  proprio: {dim: 6}
+
+world_model:
+  h_dim: 128
+  z_cat: 16
+  z_dim: 16
+  hidden: 256
+  action_dim: 8
+  free_bits: 1.0
+  kl_balance: 0.8
+  cf_weight: 0.1
+
+workspace:
+  capacity: 7          # M1 写死：米勒定律 7±2
+  decay: 0.9           # M1 写死：意识流衰减
+  learnable_attn: false # L3 零可训参数
+  pred_err_gain: 0.0   # α=0：M1 关闭 L4→L3 反向增益
+
+self_model: {h_dim: 128, intent_dim: 32}
+
+learning:
+  world_model: grad
+  encoder: toy_trainable
+  projection: grad
+  align: contrastive
+  salience: manual
+  self_model: grad
+  policy: interface_only
+
+loss: {wm: 1.0, align: 0.1, sparse: 0.01, self: 0.5, meta: 0.1, rl: 1.0}
+
+train: {batch: 8, seq_len: 16, lr: 0.0003, amp: true, device: cuda, seed: 0}

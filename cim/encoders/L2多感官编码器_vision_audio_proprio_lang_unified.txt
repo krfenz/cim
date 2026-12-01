@@ -1,0 +1,9 @@
+子模块：L2 多感官编码器（观测 -> tokens）
+- unified.py   MultiSensoryEncoder：拼接各模态 token，输出 (tokens, mask)；inputs 全空时用 mask token（纯 idle）
+               另含 source_emb：把来源 role（self/world）作为独立嵌入加到语言 token（不改 embed_dim）
+- vision.py    视觉编码器（小 ViT）
+- audio.py     音频编码器（mel -> token）
+- lang.py      语言编码器（冻结文本向量 -> token；接本地 Qwen 对话，见 voice/mind/embedder.py）
+- proprio.py   本体感受编码器
+- blocks.py    共用 Transformer 组件
+模态：vision / audio / proprio / lang（4 个）；默认 token_dim=256；projection 可切 grad / cca。

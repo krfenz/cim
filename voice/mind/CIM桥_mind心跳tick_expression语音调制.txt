@@ -1,0 +1,15 @@
+子模块：CIM 桥（让核心“活着” + 多模态输入 + 在线迭代学习 + 闭环 + 自我指涉）
+- embedder.py    文本向量化（冻结）：hash（零依赖，离线）/ bge（本地 bge-small-zh，
+                  权重固定缓存于工作区 .cache/hf，先离线后联网）。
+- senses.py      感官前端：log_mel（音频->梅尔谱）/ frame_to_tensor（图像->64²），零新依赖。
+- mind.py        Mind：多模态缓冲（lang(+来源) 持续；audio/vision 取用即清），10Hz tick 组装 obs
+                  （缺失模态走 mask token）；用自监督+内在动机损失在线小步更新（不训练）：
+                  重构 + KL + 奖励(-pred_err) + 继续 + 自预测 + 元认知 + 稀疏 + 反事实(+对齐)
+                  + 因果分离(causal) + 身份一致性(identity)；
+                  范围由 cim.online_scope 控制；cim.online_guard 打开时损失变差则回滚；
+                  闭环：policy 出动作、α>0 意外敏感；来源嵌入 self/world；因果门 gate_lr 单独步长。
+                  自我指涉：observe 轮 + 最近心跳存内部快照（h_self/GWT/pred_err/uncertainty/
+                  来源归因，deque K=200），describe_state() 规则生成结构化中文供问答。
+                  权重落 .cache/voice/cim_online.pt。
+- expression.py  ExpressionController：CIM pred_err/uncertainty -> 语音风格
+                 （rate / pitch / volume + emotion 标签）。

@@ -1,0 +1,3 @@
+子模块：玩具世界（合成数据，零下载）
+- synthetic.py  SyntheticWorld.sample(batch, seq_len, device) -> obs/action/reward/cont
+  提供 vision/audio/proprio/lang 四种观测，供冒烟与探针使用。

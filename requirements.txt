@@ -1,0 +1,23 @@
+# CIM 核心依赖（CPU 即可跑通全部测试）
+#
+# torch / torchvision 体积大，建议单独装：
+#   CPU：   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+#   CUDA：  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+#
+# 然后：
+#   pip install -r requirements.txt
+
+numpy>=1.24
+einops>=0.7
+PyYAML>=6.0
+tqdm>=4.66
+matplotlib>=3.7
+pytest>=7.4
+requests>=2.31
+
+# ---- 可选：语音壳（voice/）与可视化总控 ----
+# 只是想跑心智核心与测试的话，下面这些不用装。
+#   pip install -r requirements-voice.txt
+
+# ---- 可选：本地 Qwen 服务（离线语言基座，llama.cpp）----
+#   pip install "llama-cpp-python[server]" --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu

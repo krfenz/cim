@@ -1,0 +1,6 @@
+子模块：L1 世界模型（轻量 RSSM，唯一绕不开梯度的一层）
+- rssm.py  RSSM：
+    GRU 隐状态 h + 离散随机状态 z（z_cat×z_dim）
+    prior/post、decoder、reward_head、continue_head、counterfactual 头
+    接口：init_state / observe / imagine / decode / predict_reward / predict_continue /
+          counterfactual_obs；categorical_kl 带 free-bits 防后验坍缩。

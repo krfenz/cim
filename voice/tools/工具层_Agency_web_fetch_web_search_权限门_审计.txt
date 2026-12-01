@@ -1,0 +1,11 @@
+模块：工具层 / Agency（给 CIM 的对外能力，T1 只读上网）
+- registry.py   ToolSpec + ToolRegistry：统一 call()（限速→审批→干跑→执行→审计）
+- permissions.py PermissionGate：档位(read/write/interact) + 域名白名单 + 路径沙箱
+                 （工作区目录 + tools.c_drive_exceptions 显式白名单）+ 限速 + 审批回调
+- audit.py      每次调用落 runs/tools.jsonl
+- webtools.py   只读上网：html_to_text；web_search（sogou/360/bing/baidu/duckduckgo，
+                 失败自动回退）；web_fetch（抓正文，且校验重定向后的域名）
+- __init__.py   build_registry()：当前注册 web_fetch / web_search
+说明：默认 tools.enable=false、dry_run=true（干跑只记录不执行）；调用由 loop 的
+     ReAct 工具循环触发（模型输出 {"tool":..,"args":{..}}），结果回填并喂 CIM。
+后续：B站(info/subtitle)、Obsidian(读/写)、豆包(网页自动化，可选)。

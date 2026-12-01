@@ -1,0 +1,7 @@
+子模块：L4 自模型（自我预测 + 意图 + 元认知 + 因果分离）
+- self_model.py  SelfModel：
+    GRU 读 L3 广播 -> 自预测 h_next_pred / 意图 intent / 不确定性 uncertainty
+    自预测目标用 h.detach()，避免 L1/L4 互相刷分；pred_err 只喂 meta（闭环解耦）。
+- self_model.py  CausalGate（因果分离门）：
+    输入 [h_prev, h_curr, h_self, action, o_embed] -> g∈[0,1]（本步变化由 self 引起的比例）；
+    用来源 role（world=0/self=1）做 BCE 监督，学到“我能改变的 vs 外部环境”这条自我边界。

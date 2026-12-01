@@ -1,0 +1,6 @@
+子模块：对话记忆库（检索式「口」的素材）
+- store.py  MemoryStore：文本 ↔ 向量（bge + CIM 内容向量）的记忆库
+             - add(text, bge, cim, role)：写入（自动归一化、超限淘汰）
+             - search(query, k, space="cim"|"bge")：numpy 余弦 top-k（不引 faiss）
+             - save/_load：JSONL 落盘 .cache/voice/memory.jsonl，启动自动加载
+用途：output_mode=qwen_render 时，CIM 内容向量检索最相关记忆 → 拼「脚手架」→ Qwen 只渲染。

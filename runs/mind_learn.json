@@ -1,0 +1,21 @@
+{
+  "embed": "bge",
+  "ticks": 4240,
+  "updates": 670,
+  "rollbacks": 0,
+  "trend": {
+    "pred_err_first": 0.0118,
+    "pred_err_last": 0.0107,
+    "recon_first": 0.0039,
+    "recon_last": 0.0017,
+    "reward_first": 0.002,
+    "reward_last": 0.0011,
+    "loss_first": 16.4193,
+    "loss_last": 16.4099,
+    "pred_err_down": true,
+    "recon_down": true,
+    "reward_down": true,
+    "loss_down": true
+  },
+  "jsonl": "runs/mind_learn.jsonl"
+}

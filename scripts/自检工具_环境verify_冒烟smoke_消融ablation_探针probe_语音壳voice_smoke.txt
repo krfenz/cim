@@ -1,0 +1,9 @@
+模块：自检 / 实验工具（scripts/）
+- verify_env.py   环境自检：torch / CUDA / 显存 / bf16
+- smoke.py        冒烟：随机数据 forward/backward 不崩、L3 零参数
+- ablation.py     M2 消融台：遍历 learning.* 24 档，结果落 runs/
+- probe.py        M4 行为指标探针（注意瓶颈 / 意外敏感 / 持续自模型 / 反事实 / 自我指涉）；
+                  --mind 对照「随机初值 vs 在线学习后」（读 voice.yaml + .cache/voice/cim_online.pt）
+- mind_learn.py   在线迭代学习观测台：固定语料反复喂，落 runs/mind_learn.jsonl，看 recon/pred_err 趋势
+- chat_learn.py   对话驱动学习观测：多轮「用户→助手」对话推动学习，落 runs/chat_learn.jsonl
+- voice_smoke.py  语音壳冒烟：配置 / 表现映射 / 合成 / CIM tick / RVC

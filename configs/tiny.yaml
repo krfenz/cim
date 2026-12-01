@@ -1,0 +1,10 @@
+# 冒烟 / 单测档：秒级跑通，CPU、无 AMP、极小网络
+
+encoder:
+  token_dim: 64
+  vision: {depth: 1}
+
+world_model: {h_dim: 32, z_cat: 8, z_dim: 8, hidden: 64}
+self_model: {h_dim: 32, intent_dim: 8}
+
+train: {batch: 2, seq_len: 4, amp: false, device: cpu}

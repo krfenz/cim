@@ -1,0 +1,24 @@
+{
+  "attention_bottleneck": {
+    "capacity_K": 7,
+    "pass": true
+  },
+  "surprise_sensitivity": {
+    "alpha": 1.0,
+    "corr_pred_err_salience": 0.8802,
+    "pass": true
+  },
+  "persistent_self_model": {
+    "self_pred_mse": 0.0414,
+    "constant_baseline_mse": 0.0145,
+    "pass": false
+  },
+  "counterfactual_consistency": {
+    "cf_pairwise_dist": 0.634,
+    "pass": true
+  },
+  "self_reference": {
+    "slot_cosine_across_steps": 0.9873,
+    "pass": true
+  }
+}

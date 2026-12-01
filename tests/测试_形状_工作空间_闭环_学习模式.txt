@@ -1,0 +1,8 @@
+模块：测试（pytest）
+- conftest.py              把 CIM 根加入 sys.path（使 import cim 可用）
+- test_shapes.py           张量形状
+- test_workspace.py        L3 容量 K=7 / 衰减
+- test_closed_loop.py      L3<->L4 闭环
+- test_learning_modes.py   可插拔学习档位
+- test_voice_shell.py      语音壳/感官前端（配置、表现映射、hash 向量、mel/帧形状）
+运行：python -m pytest tests -q

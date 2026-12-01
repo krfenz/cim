@@ -1,0 +1,3 @@
+目录：运行产物（运行时自动生成，可随时清空）
+- ablation_*.json   消融台结果（scripts/ablation.py）
+- probe.json        行为指标探针结果（scripts/probe.py）

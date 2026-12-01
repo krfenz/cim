@@ -1,0 +1,69 @@
+{
+  "random": {
+    "attention_bottleneck": {
+      "capacity_K": 7,
+      "pass": true
+    },
+    "surprise_sensitivity": {
+      "alpha": 1.0,
+      "corr_pred_err_salience": 0.8923,
+      "pass": true
+    },
+    "persistent_self_model": {
+      "self_pred_mse": 0.0189,
+      "constant_baseline_mse": 0.0076,
+      "pass": false
+    },
+    "counterfactual_consistency": {
+      "cf_pairwise_dist": 1.0261,
+      "pass": true
+    },
+    "self_reference": {
+      "slot_cosine_across_steps": 0.9973,
+      "pass": true
+    },
+    "source_separation": {
+      "separation": 0.0047,
+      "gate_acc": 0.5938,
+      "pass": false
+    },
+    "self_identity": {
+      "h_self_temporal_cos": 0.9994,
+      "pass": true
+    }
+  },
+  "learned": {
+    "attention_bottleneck": {
+      "capacity_K": 7,
+      "pass": true
+    },
+    "surprise_sensitivity": {
+      "alpha": 1.0,
+      "corr_pred_err_salience": 0.6633,
+      "pass": true
+    },
+    "persistent_self_model": {
+      "self_pred_mse": 0.0128,
+      "constant_baseline_mse": 0.0087,
+      "pass": false
+    },
+    "counterfactual_consistency": {
+      "cf_pairwise_dist": 0.7267,
+      "pass": true
+    },
+    "self_reference": {
+      "slot_cosine_across_steps": 0.9971,
+      "pass": true
+    },
+    "source_separation": {
+      "separation": 0.9006,
+      "gate_acc": 1.0,
+      "pass": true
+    },
+    "self_identity": {
+      "h_self_temporal_cos": 0.9974,
+      "pass": true
+    }
+  },
+  "ckpt": ".cache/voice/cim_online.pt"
+}
