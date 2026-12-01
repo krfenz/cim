@@ -5,7 +5,10 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 #: 模拟「工作区之外的显式白名单目录」（临时目录，不依赖任何本机路径）
-APPROVED_DIR = os.path.join(tempfile.gettempdir(), "bink-cim-approved")
+APPROVED_DIR = os.path.join(tempfile.gettempdir(), "cim-approved")
+
+#: 一个既不在工作区、也不在白名单里的路径（跨平台：Windows 落在用户目录，POSIX 落在 /）
+OUTSIDE_DIR = os.path.join(os.path.dirname(tempfile.gettempdir()), "cim-outside-test")
 
 
 def _cfg():
@@ -41,7 +44,7 @@ def test_permission_path_sandbox():
     g = PermissionGate(_cfg())
     assert g.check_path(WORKSPACE / "runs" / "a.md", write=True)[0]
     assert g.check_path(os.path.join(APPROVED_DIR, "n.md"), write=True)[0]
-    assert not g.check_path(r"C:\Windows\system32\x.txt", write=True)[0]
+    assert not g.check_path(os.path.join(OUTSIDE_DIR, "x.txt"), write=True)[0]
     # 目录穿越应被拒绝（解析后落在白名单外）
     assert not g.check_path(os.path.join(APPROVED_DIR, "..", "..", "secret.md"))[0]
 

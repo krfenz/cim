@@ -281,3 +281,13 @@ Run it: `pip install -r requirements.txt && python -m pytest tests -q` (30 tests
 Not a chatbot, not a claim of consciousness — an architecture you can run, measure, and argue with.
 
 </details>
+
+---
+
+## 联系
+
+- **邮箱**：3313033885@qq.com
+- **Issue**：<https://github.com/krfenz/cim/issues>
+
+想讨论架构、复现某个数字、或者指出我哪里错了，都欢迎直接发信。
+如果你在自己的机器上跑出了不一样的结果，尤其欢迎 —— 这个项目最缺的就是别人手里的数字。
